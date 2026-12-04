@@ -1,0 +1,998 @@
+{
+  "gym": {
+    "name": {
+      "ar": "فيتنس زون",
+      "en": "Fitness Zone",
+      "fr": "Fitness Zone"
+    },
+    "suffix": {
+      "ar": "جيم",
+      "en": "GYM",
+      "fr": "GYM"
+    },
+    "city": {
+      "ar": "كفر الزيات",
+      "en": "Kafr El Zayat",
+      "fr": "Kafr El Zayat"
+    },
+    "phone": "+20 102 020 0003",
+    "whatsapp": "201020200003",
+    "email": "info@fitnesszone-demo.com",
+    "address": {
+      "ar": "شارع الجيش، أمام مسجد النور، كفر الزيات، الغربية",
+      "en": "El Geish St, in front of El Nour Mosque, Kafr El Zayat, Gharbia",
+      "fr": "Rue El Geish, face a la mosquee El Nour, Kafr El Zayat, Gharbia"
+    },
+    "hours": {
+      "ar": "يوميًا من 6 ص إلى 12 م",
+      "en": "Daily, 6 AM to 12 AM",
+      "fr": "Tous les jours, 6h a 00h"
+    },
+    "since": "2016",
+    "lat": 30.8247,
+    "lng": 30.8187,
+    "stats": [
+      {
+        "n": "1200",
+        "suf": "+",
+        "l": {
+          "ar": "عضو مسجل",
+          "en": "Members",
+          "fr": "Membres"
+        }
+      },
+      {
+        "n": "18",
+        "suf": "",
+        "l": {
+          "ar": "مدرب معتمد",
+          "en": "Certified coaches",
+          "fr": "Coachs certifies"
+        }
+      },
+      {
+        "n": "35",
+        "suf": "+",
+        "l": {
+          "ar": "حصة أسبوعيًا",
+          "en": "Weekly classes",
+          "fr": "Cours par semaine"
+        }
+      },
+      {
+        "n": "9",
+        "suf": "h",
+        "l": {
+          "ar": "مواعيد العمل يوميًا",
+          "en": "Open every day",
+          "fr": "Ouvert chaque jour"
+        }
+      }
+    ]
+  },
+  "programs": [
+    {
+      "id": "box",
+      "img": "https://images.pexels.com/photos/6740346/pexels-photo-6740346.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "price": "450",
+      "sessions": "12",
+      "t": {
+        "ar": "ملاكمة وكيك بوكسينج",
+        "en": "Boxing & Kickboxing",
+        "fr": "Boxe & Kickboxing"
+      },
+      "d": {
+        "ar": "تدريب على الأكياس والقفازات مع مدرب ملاكم معتمد، تركيز على اللياقة والدفاع والتوازن.",
+        "en": "Bag and pad work with a certified boxing coach. Footwork, defence and real conditioning.",
+        "fr": "Travail au sac et aux paos avec un coach certifie. Jeu de jambes, defense et condition physique."
+      }
+    },
+    {
+      "id": "strength",
+      "img": "https://images.pexels.com/photos/3888405/pexels-photo-3888405.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "price": "500",
+      "sessions": "16",
+      "t": {
+        "ar": "قوة وبناء عضل",
+        "en": "Strength & Muscle",
+        "fr": "Force & Musculation"
+      },
+      "d": {
+        "ar": "برنامج أوزان متدرج بخطة أسبوعية واضحة، متابعة أرقامك في كل تمرين.",
+        "en": "Progressive weight training with a clear weekly plan and your numbers tracked every session.",
+        "fr": "Programme de musculation progressif avec un plan hebdomadaire et un suivi des charges."
+      }
+    },
+    {
+      "id": "hiit",
+      "img": "https://images.pexels.com/photos/6392833/pexels-photo-6392833.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "price": "400",
+      "sessions": "12",
+      "t": {
+        "ar": "حرق دهون HIIT",
+        "en": "HIIT Fat Burn",
+        "fr": "HIIT Brule-graisse"
+      },
+      "d": {
+        "ar": "حصص عالية الكثافة 45 دقيقة، حرق سعرات أعلى في وقت أقل مع متابعة نبضك.",
+        "en": "45-minute high-intensity sessions: more burn in less time, with heart-rate checks.",
+        "fr": "Seances de 45 minutes a haute intensite, avec suivi de la frequence cardiaque."
+      }
+    },
+    {
+      "id": "yoga",
+      "img": "https://images.pexels.com/photos/7592997/pexels-photo-7592997.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "price": "350",
+      "sessions": "8",
+      "t": {
+        "ar": "يوغا ومرونة",
+        "en": "Yoga & Mobility",
+        "fr": "Yoga & Mobilite"
+      },
+      "d": {
+        "ar": "تمدد وإطالة وتصحيح وضع الجسم، مناسب للمبتدئين ولمن يقعد كتير في الشغل.",
+        "en": "Stretching, mobility and posture work. Good for beginners and desk-bound days.",
+        "fr": "Etirements, mobilite et posture. Ideal pour debutants et journees de bureau."
+      }
+    },
+    {
+      "id": "pt",
+      "img": "https://images.pexels.com/photos/4853687/pexels-photo-4853687.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "price": "900",
+      "sessions": "8",
+      "t": {
+        "ar": "تدريب شخصي",
+        "en": "Personal Training",
+        "fr": "Coaching personnel"
+      },
+      "d": {
+        "ar": "مدرب مخصص ليك لوحدك، خطة تغذية وتمارين على مقاسك ومتابعة أسبوعية.",
+        "en": "One-to-one coaching with a nutrition plan, custom workouts and weekly check-ins.",
+        "fr": "Coaching individuel avec plan nutrition, seances sur mesure et suivi hebdomadaire."
+      }
+    },
+    {
+      "id": "group",
+      "img": "https://images.pexels.com/photos/32695898/pexels-photo-32695898.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "price": "300",
+      "sessions": "12",
+      "t": {
+        "ar": "حصص جماعية",
+        "en": "Group Classes",
+        "fr": "Cours collectifs"
+      },
+      "d": {
+        "ar": "حصص جماعية بحماس، مناسبة لكل المستويات، وفيها حصص مخصصة للستات.",
+        "en": "High-energy group classes for every level, with dedicated women-only sessions.",
+        "fr": "Cours collectifs pour tous les niveaux, avec des seances reservees aux femmes."
+      }
+    }
+  ],
+  "why": [
+    {
+      "t": {
+        "ar": "أجهزة جديدة",
+        "en": "New equipment",
+        "fr": "Materiel neuf"
+      },
+      "d": {
+        "ar": "أجهزة كارديو وأوزان حرة بتتبدل كل فترة، ومكيفات شغالة في كل صالة.",
+        "en": "Cardio and free weights, refreshed regularly, with air conditioning throughout.",
+        "fr": "Cardio et poids libres renouveles, climatisation dans toute la salle."
+      }
+    },
+    {
+      "t": {
+        "ar": "متابعة حقيقية",
+        "en": "Real tracking",
+        "fr": "Suivi reel"
+      },
+      "d": {
+        "ar": "قياس وزن ونسبة دهون كل شهر، وملف لكل عضو فيه تقدمه.",
+        "en": "Monthly weight and body-fat checks, with a progress file for every member.",
+        "fr": "Mesures mensuelles du poids et de la masse grasse, avec un dossier de progression."
+      }
+    },
+    {
+      "t": {
+        "ar": "حصص ستات",
+        "en": "Women-only hours",
+        "fr": "Creneaux femmes"
+      },
+      "d": {
+        "ar": "مواعيد مخصصة للستات بخصوصية كاملة ومدربات.",
+        "en": "Dedicated women-only hours with full privacy and female coaches.",
+        "fr": "Horaires reserves aux femmes, en toute intimite, avec des coachs feminines."
+      }
+    },
+    {
+      "t": {
+        "ar": "أسعار واضحة",
+        "en": "Clear pricing",
+        "fr": "Tarifs clairs"
+      },
+      "d": {
+        "ar": "من غير رسوم مخفية ولا عقود طويلة، وتقدر تدفع شهري.",
+        "en": "No hidden fees and no long contracts. Pay month by month.",
+        "fr": "Sans frais caches ni contrats longs. Paiement mensuel possible."
+      }
+    }
+  ],
+  "trainers": [
+    {
+      "img": "https://images.pexels.com/photos/3912944/pexels-photo-3912944.jpeg?auto=compress&cs=tinysrgb&w=700&h=900&fit=crop",
+      "name": {
+        "ar": "أحمد الشريف",
+        "en": "Ahmed El Sherif",
+        "fr": "Ahmed El Sherif"
+      },
+      "role": {
+        "ar": "قوة وتحمل",
+        "en": "Strength & Conditioning",
+        "fr": "Force & Conditionnement"
+      },
+      "specs": {
+        "ar": "12 سنة خبرة · أوزان حرة",
+        "en": "12 years · free weights",
+        "fr": "12 ans · poids libres"
+      }
+    },
+    {
+      "img": "https://images.pexels.com/photos/32695885/pexels-photo-32695885.jpeg?auto=compress&cs=tinysrgb&w=700&h=900&fit=crop",
+      "name": {
+        "ar": "محمود سيد",
+        "en": "Mahmoud Sayed",
+        "fr": "Mahmoud Sayed"
+      },
+      "role": {
+        "ar": "ملاكمة",
+        "en": "Boxing Coach",
+        "fr": "Coach de boxe"
+      },
+      "specs": {
+        "ar": "بطل محلي · أكياس وقفازات",
+        "en": "Local champion · bags & pads",
+        "fr": "Champion local · sac & paos"
+      }
+    },
+    {
+      "img": "https://images.pexels.com/photos/9283337/pexels-photo-9283337.jpeg?auto=compress&cs=tinysrgb&w=700&h=900&fit=crop",
+      "name": {
+        "ar": "كريم فتحي",
+        "en": "Karim Fathy",
+        "fr": "Karim Fathy"
+      },
+      "role": {
+        "ar": "لياقة وحرق",
+        "en": "Fitness & HIIT",
+        "fr": "Fitness & HIIT"
+      },
+      "specs": {
+        "ar": "8 سنين · حصص جماعية",
+        "en": "8 years · group classes",
+        "fr": "8 ans · cours collectifs"
+      }
+    },
+    {
+      "img": "https://images.pexels.com/photos/6550860/pexels-photo-6550860.jpeg?auto=compress&cs=tinysrgb&w=700&h=900&fit=crop",
+      "name": {
+        "ar": "نهى عبد الله",
+        "en": "Noha Abdallah",
+        "fr": "Noha Abdallah"
+      },
+      "role": {
+        "ar": "يوغا ومرونة",
+        "en": "Yoga & Mobility",
+        "fr": "Yoga & Mobilite"
+      },
+      "specs": {
+        "ar": "معتمدة 200 ساعة · ستات",
+        "en": "200h certified · women",
+        "fr": "Certifiee 200h · femmes"
+      }
+    }
+  ],
+  "plans": [
+    {
+      "id": "m",
+      "popular": false,
+      "price": 300,
+      "period": {
+        "ar": "شهريًا",
+        "en": "per month",
+        "fr": "par mois"
+      },
+      "t": {
+        "ar": "شهري",
+        "en": "Monthly",
+        "fr": "Mensuel"
+      },
+      "per": {
+        "ar": "شهر واحد، يتجدد لما تحب",
+        "en": "One month, renew anytime",
+        "fr": "Un mois, renouvelable"
+      },
+      "f": [
+        {
+          "ar": "دخول كامل للصالة",
+          "en": "Full gym access",
+          "fr": "Acces complet a la salle"
+        },
+        {
+          "ar": "كل أجهزة الكارديو",
+          "en": "All cardio machines",
+          "fr": "Toutes les machines de cardio"
+        },
+        {
+          "ar": "خزانة شخصية",
+          "en": "Personal locker",
+          "fr": "Casier personnel"
+        }
+      ]
+    },
+    {
+      "id": "q",
+      "popular": true,
+      "price": 800,
+      "period": {
+        "ar": "لكل 3 شهور",
+        "en": "per 3 months",
+        "fr": "par 3 mois"
+      },
+      "t": {
+        "ar": "3 شهور",
+        "en": "3 Months",
+        "fr": "3 Mois"
+      },
+      "per": {
+        "ar": "الأكثر اختيارًا، وفر 100 جنيه",
+        "en": "Most popular, save 100 EGP",
+        "fr": "Le plus choisi, economisez 100 EGP"
+      },
+      "f": [
+        {
+          "ar": "كل مميزات الشهري",
+          "en": "Everything in Monthly",
+          "fr": "Tout le mensuel"
+        },
+        {
+          "ar": "حصص جماعية مفتوحة",
+          "en": "Unlimited group classes",
+          "fr": "Cours collectifs illimites"
+        },
+        {
+          "ar": "قياس وزن ونسبة دهون",
+          "en": "Weight & body-fat check",
+          "fr": "Mesure poids et masse grasse"
+        }
+      ]
+    },
+    {
+      "id": "y",
+      "popular": false,
+      "price": 2800,
+      "period": {
+        "ar": "لكل سنة",
+        "en": "per year",
+        "fr": "par an"
+      },
+      "t": {
+        "ar": "سنوي",
+        "en": "Yearly",
+        "fr": "Annuel"
+      },
+      "per": {
+        "ar": "أفضل سعر، وفر 800 جنيه",
+        "en": "Best value, save 800 EGP",
+        "fr": "Meilleur prix, economisez 800 EGP"
+      },
+      "f": [
+        {
+          "ar": "كل مميزات الـ3 شهور",
+          "en": "Everything in 3 Months",
+          "fr": "Tout le trimestriel"
+        },
+        {
+          "ar": "جلسة تدريب شخصي مجانًا",
+          "en": "One free personal session",
+          "fr": "Une seance perso offerte"
+        },
+        {
+          "ar": "خطة تغذية مبدئية",
+          "en": "Starter nutrition plan",
+          "fr": "Plan nutrition de depart"
+        }
+      ]
+    }
+  ],
+  "schedule": [
+    {
+      "d": {
+        "ar": "السبت",
+        "en": "Saturday",
+        "fr": "Samedi"
+      },
+      "rows": [
+        {
+          "t": "07:00",
+          "c": {
+            "ar": "كارديو مفتوح",
+            "en": "Open cardio",
+            "fr": "Cardio libre"
+          },
+          "tr": {
+            "ar": "أحمد الشريف",
+            "en": "Ahmed El Sherif",
+            "fr": "Ahmed El Sherif"
+          },
+          "r": {
+            "ar": "صالة رئيسية",
+            "en": "Main floor",
+            "fr": "Salle principale"
+          }
+        },
+        {
+          "t": "17:00",
+          "c": {
+            "ar": "ملاكمة",
+            "en": "Boxing",
+            "fr": "Boxe"
+          },
+          "tr": {
+            "ar": "محمود سيد",
+            "en": "Mahmoud Sayed",
+            "fr": "Mahmoud Sayed"
+          },
+          "r": {
+            "ar": "رينج",
+            "en": "Ring",
+            "fr": "Ring"
+          }
+        },
+        {
+          "t": "19:00",
+          "c": {
+            "ar": "HIIT",
+            "en": "HIIT",
+            "fr": "HIIT"
+          },
+          "tr": {
+            "ar": "كريم فتحي",
+            "en": "Karim Fathy",
+            "fr": "Karim Fathy"
+          },
+          "r": {
+            "ar": "استوديو",
+            "en": "Studio",
+            "fr": "Studio"
+          }
+        }
+      ]
+    },
+    {
+      "d": {
+        "ar": "الأحد",
+        "en": "Sunday",
+        "fr": "Dimanche"
+      },
+      "rows": [
+        {
+          "t": "08:00",
+          "c": {
+            "ar": "يوغا",
+            "en": "Yoga",
+            "fr": "Yoga"
+          },
+          "tr": {
+            "ar": "نهى عبد الله",
+            "en": "Noha Abdallah",
+            "fr": "Noha Abdallah"
+          },
+          "r": {
+            "ar": "استوديو",
+            "en": "Studio",
+            "fr": "Studio"
+          }
+        },
+        {
+          "t": "18:00",
+          "c": {
+            "ar": "قوة وأوزان",
+            "en": "Strength",
+            "fr": "Force"
+          },
+          "tr": {
+            "ar": "أحمد الشريف",
+            "en": "Ahmed El Sherif",
+            "fr": "Ahmed El Sherif"
+          },
+          "r": {
+            "ar": "صالة أوزان",
+            "en": "Weights area",
+            "fr": "Zone poids"
+          }
+        },
+        {
+          "t": "20:00",
+          "c": {
+            "ar": "حصص ستات",
+            "en": "Women only",
+            "fr": "Femmes"
+          },
+          "tr": {
+            "ar": "نهى عبد الله",
+            "en": "Noha Abdallah",
+            "fr": "Noha Abdallah"
+          },
+          "r": {
+            "ar": "استوديو",
+            "en": "Studio",
+            "fr": "Studio"
+          }
+        }
+      ]
+    },
+    {
+      "d": {
+        "ar": "الاثنين",
+        "en": "Monday",
+        "fr": "Lundi"
+      },
+      "rows": [
+        {
+          "t": "07:00",
+          "c": {
+            "ar": "كارديو مفتوح",
+            "en": "Open cardio",
+            "fr": "Cardio libre"
+          },
+          "tr": {
+            "ar": "كريم فتحي",
+            "en": "Karim Fathy",
+            "fr": "Karim Fathy"
+          },
+          "r": {
+            "ar": "صالة رئيسية",
+            "en": "Main floor",
+            "fr": "Salle principale"
+          }
+        },
+        {
+          "t": "17:00",
+          "c": {
+            "ar": "ملاكمة",
+            "en": "Boxing",
+            "fr": "Boxe"
+          },
+          "tr": {
+            "ar": "محمود سيد",
+            "en": "Mahmoud Sayed",
+            "fr": "Mahmoud Sayed"
+          },
+          "r": {
+            "ar": "رينج",
+            "en": "Ring",
+            "fr": "Ring"
+          }
+        },
+        {
+          "t": "19:30",
+          "c": {
+            "ar": "HIIT",
+            "en": "HIIT",
+            "fr": "HIIT"
+          },
+          "tr": {
+            "ar": "كريم فتحي",
+            "en": "Karim Fathy",
+            "fr": "Karim Fathy"
+          },
+          "r": {
+            "ar": "استوديو",
+            "en": "Studio",
+            "fr": "Studio"
+          }
+        }
+      ]
+    },
+    {
+      "d": {
+        "ar": "الثلاثاء",
+        "en": "Tuesday",
+        "fr": "Mardi"
+      },
+      "rows": [
+        {
+          "t": "08:00",
+          "c": {
+            "ar": "مرونة وإطالة",
+            "en": "Mobility",
+            "fr": "Mobilite"
+          },
+          "tr": {
+            "ar": "نهى عبد الله",
+            "en": "Noha Abdallah",
+            "fr": "Noha Abdallah"
+          },
+          "r": {
+            "ar": "استوديو",
+            "en": "Studio",
+            "fr": "Studio"
+          }
+        },
+        {
+          "t": "18:00",
+          "c": {
+            "ar": "قوة وأوزان",
+            "en": "Strength",
+            "fr": "Force"
+          },
+          "tr": {
+            "ar": "أحمد الشريف",
+            "en": "Ahmed El Sherif",
+            "fr": "Ahmed El Sherif"
+          },
+          "r": {
+            "ar": "صالة أوزان",
+            "en": "Weights area",
+            "fr": "Zone poids"
+          }
+        },
+        {
+          "t": "20:00",
+          "c": {
+            "ar": "ملاكمة",
+            "en": "Boxing",
+            "fr": "Boxe"
+          },
+          "tr": {
+            "ar": "محمود سيد",
+            "en": "Mahmoud Sayed",
+            "fr": "Mahmoud Sayed"
+          },
+          "r": {
+            "ar": "رينج",
+            "en": "Ring",
+            "fr": "Ring"
+          }
+        }
+      ]
+    },
+    {
+      "d": {
+        "ar": "الأربعاء",
+        "en": "Wednesday",
+        "fr": "Mercredi"
+      },
+      "rows": [
+        {
+          "t": "07:00",
+          "c": {
+            "ar": "كارديو مفتوح",
+            "en": "Open cardio",
+            "fr": "Cardio libre"
+          },
+          "tr": {
+            "ar": "كريم فتحي",
+            "en": "Karim Fathy",
+            "fr": "Karim Fathy"
+          },
+          "r": {
+            "ar": "صالة رئيسية",
+            "en": "Main floor",
+            "fr": "Salle principale"
+          }
+        },
+        {
+          "t": "17:00",
+          "c": {
+            "ar": "حصص ستات",
+            "en": "Women only",
+            "fr": "Femmes"
+          },
+          "tr": {
+            "ar": "نهى عبد الله",
+            "en": "Noha Abdallah",
+            "fr": "Noha Abdallah"
+          },
+          "r": {
+            "ar": "استوديو",
+            "en": "Studio",
+            "fr": "Studio"
+          }
+        },
+        {
+          "t": "19:00",
+          "c": {
+            "ar": "HIIT",
+            "en": "HIIT",
+            "fr": "HIIT"
+          },
+          "tr": {
+            "ar": "كريم فتحي",
+            "en": "Karim Fathy",
+            "fr": "Karim Fathy"
+          },
+          "r": {
+            "ar": "استوديو",
+            "en": "Studio",
+            "fr": "Studio"
+          }
+        }
+      ]
+    },
+    {
+      "d": {
+        "ar": "الخميس",
+        "en": "Thursday",
+        "fr": "Jeudi"
+      },
+      "rows": [
+        {
+          "t": "08:00",
+          "c": {
+            "ar": "يوغا",
+            "en": "Yoga",
+            "fr": "Yoga"
+          },
+          "tr": {
+            "ar": "نهى عبد الله",
+            "en": "Noha Abdallah",
+            "fr": "Noha Abdallah"
+          },
+          "r": {
+            "ar": "استوديو",
+            "en": "Studio",
+            "fr": "Studio"
+          }
+        },
+        {
+          "t": "18:00",
+          "c": {
+            "ar": "قوة وأوزان",
+            "en": "Strength",
+            "fr": "Force"
+          },
+          "tr": {
+            "ar": "أحمد الشريف",
+            "en": "Ahmed El Sherif",
+            "fr": "Ahmed El Sherif"
+          },
+          "r": {
+            "ar": "صالة أوزان",
+            "en": "Weights area",
+            "fr": "Zone poids"
+          }
+        },
+        {
+          "t": "20:00",
+          "c": {
+            "ar": "ملاكمة",
+            "en": "Boxing",
+            "fr": "Boxe"
+          },
+          "tr": {
+            "ar": "محمود سيد",
+            "en": "Mahmoud Sayed",
+            "fr": "Mahmoud Sayed"
+          },
+          "r": {
+            "ar": "رينج",
+            "en": "Ring",
+            "fr": "Ring"
+          }
+        }
+      ]
+    },
+    {
+      "d": {
+        "ar": "الجمعة",
+        "en": "Friday",
+        "fr": "Vendredi"
+      },
+      "rows": [
+        {
+          "t": "14:00",
+          "c": {
+            "ar": "صالة مفتوحة",
+            "en": "Open gym",
+            "fr": "Salle ouverte"
+          },
+          "tr": {
+            "ar": "فريق التدريب",
+            "en": "Coaching team",
+            "fr": "Equipe de coachs"
+          },
+          "r": {
+            "ar": "صالة رئيسية",
+            "en": "Main floor",
+            "fr": "Salle principale"
+          }
+        },
+        {
+          "t": "18:00",
+          "c": {
+            "ar": "حصص جماعية",
+            "en": "Group class",
+            "fr": "Cours collectif"
+          },
+          "tr": {
+            "ar": "كريم فتحي",
+            "en": "Karim Fathy",
+            "fr": "Karim Fathy"
+          },
+          "r": {
+            "ar": "استوديو",
+            "en": "Studio",
+            "fr": "Studio"
+          }
+        }
+      ]
+    }
+  ],
+  "testimonials": [
+    {
+      "name": {
+        "ar": "محمد ع.",
+        "en": "Mohamed A.",
+        "fr": "Mohamed A."
+      },
+      "since": {
+        "ar": "عضو من 2023",
+        "en": "Member since 2023",
+        "fr": "Membre depuis 2023"
+      },
+      "text": {
+        "ar": "نزلت 14 كيلو في 5 شهور من غير حرمان. المدرب كان بيتابع أرقامي كل أسبوع وبيعدل الخطة.",
+        "en": "I lost 14 kg in five months without starving. My coach checked my numbers weekly and adjusted the plan.",
+        "fr": "J'ai perdu 14 kg en cinq mois sans me priver. Mon coach ajustait le plan chaque semaine."
+      }
+    },
+    {
+      "name": {
+        "ar": "سارة م.",
+        "en": "Sara M.",
+        "fr": "Sara M."
+      },
+      "since": {
+        "ar": "عضو من 2024",
+        "en": "Member since 2024",
+        "fr": "Membre depuis 2024"
+      },
+      "text": {
+        "ar": "حصص الستات منظمة ومريحة، والمكان نضيف. أول مرة أكمل شهر كامل في جيم.",
+        "en": "The women-only hours are well organised and comfortable, and the place is clean. First time I kept going a full month.",
+        "fr": "Les horaires femmes sont bien organises et propres. Premiere fois que je tiens un mois entier."
+      }
+    },
+    {
+      "name": {
+        "ar": "خالد ر.",
+        "en": "Khaled R.",
+        "fr": "Khaled R."
+      },
+      "since": {
+        "ar": "عضو من 2022",
+        "en": "Member since 2022",
+        "fr": "Membre depuis 2022"
+      },
+      "text": {
+        "ar": "أحسن حاجة إن الأسعار واضحة من الأول، مفيش مفاجآت ولا رسوم زيادة.",
+        "en": "The best part is the price is clear from day one. No surprises, no extra fees.",
+        "fr": "Le meilleur point : le prix est clair des le depart. Aucune surprise."
+      }
+    }
+  ],
+  "gallery": [
+    {
+      "img": "https://images.pexels.com/photos/7031706/pexels-photo-7031706.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "alt": {
+        "ar": "صالة الكارديو",
+        "en": "Cardio floor",
+        "fr": "Salle de cardio"
+      }
+    },
+    {
+      "img": "https://images.pexels.com/photos/3916766/pexels-photo-3916766.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "alt": {
+        "ar": "رف الأوزان",
+        "en": "Dumbbell rack",
+        "fr": "Rack d'halteres"
+      }
+    },
+    {
+      "img": "https://images.pexels.com/photos/5750886/pexels-photo-5750886.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "alt": {
+        "ar": "ركن الملاكمة",
+        "en": "Boxing corner",
+        "fr": "Coin boxe"
+      }
+    },
+    {
+      "img": "https://images.pexels.com/photos/7186312/pexels-photo-7186312.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "alt": {
+        "ar": "قاعة الحصص",
+        "en": "Class hall",
+        "fr": "Salle de cours"
+      }
+    },
+    {
+      "img": "https://images.pexels.com/photos/6740344/pexels-photo-6740344.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "alt": {
+        "ar": "تدريب بالقفازات",
+        "en": "Pad training",
+        "fr": "Travail aux paos"
+      }
+    },
+    {
+      "img": "https://images.pexels.com/photos/32695898/pexels-photo-32695898.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "alt": {
+        "ar": "ركن الستات",
+        "en": "Women's area",
+        "fr": "Espace femmes"
+      }
+    }
+  ],
+  "faq": [
+    {
+      "q": {
+        "ar": "أقدر أدفع شهري من غير عقد؟",
+        "en": "Can I pay monthly without a contract?",
+        "fr": "Puis-je payer mensuellement sans contrat ?"
+      },
+      "a": {
+        "ar": "أيوه، الباقة الشهرية من غير عقد ولا التزام. بتجدد لما تحب.",
+        "en": "Yes. The monthly plan has no contract and no commitment. Renew whenever you like.",
+        "fr": "Oui. L'abonnement mensuel est sans contrat ni engagement."
+      }
+    },
+    {
+      "q": {
+        "ar": "فيه حصص للستات؟",
+        "en": "Are there women-only hours?",
+        "fr": "Y a-t-il des horaires femmes ?"
+      },
+      "a": {
+        "ar": "فيه مواعيد مخصصة للستات بخصوصية كاملة ومدربة ست، موجودة في جدول الحصص.",
+        "en": "Yes, dedicated women-only hours with full privacy and a female coach. See the schedule.",
+        "fr": "Oui, des creneaux reserves aux femmes avec une coach feminine."
+      }
+    },
+    {
+      "q": {
+        "ar": "محتاج خبرة قبل ما أبدأ؟",
+        "en": "Do I need experience to start?",
+        "fr": "Faut-il de l'experience pour commencer ?"
+      },
+      "a": {
+        "ar": "لا، أول حصة بنعمل فيها قياس وتقييم، والمدرب بيبدأ معاك من مستواك.",
+        "en": "No. Your first session includes a measurement and assessment, and the coach starts at your level.",
+        "fr": "Non. La premiere seance comprend une evaluation et le coach part de votre niveau."
+      }
+    },
+    {
+      "q": {
+        "ar": "الأسعار دي نهائية؟",
+        "en": "Are these prices final?",
+        "fr": "Ces prix sont-ils definitifs ?"
+      },
+      "a": {
+        "ar": "الأسعار المعروضة على الموقع للعرض فقط في النسخة التجريبية. الأسعار الرسمية بتتأكد من الاستقبال.",
+        "en": "The prices shown are sample data in this demo version. Official prices are confirmed at reception.",
+        "fr": "Les prix affiches sont des donnees d'exemple. Les prix officiels sont confirmes a l'accueil."
+      }
+    },
+    {
+      "q": {
+        "ar": "فيه مواقف للعربيات؟",
+        "en": "Is there parking?",
+        "fr": "Y a-t-il un parking ?"
+      },
+      "a": {
+        "ar": "أيوه، موقف قدام الجيم مباشرة على الشارع.",
+        "en": "Yes, parking right in front of the gym on the street.",
+        "fr": "Oui, un parking juste devant la salle."
+      }
+    }
+  ]
+}
