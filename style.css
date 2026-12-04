@@ -158,7 +158,7 @@ html[dir="rtl"] .marq-track{animation-direction:reverse}
 .plan .pr{display:flex;align-items:flex-end;gap:8px;margin:16px 0 6px}
 .plan .pr b{font-family:var(--fd);font-size:2.7rem;line-height:1;color:#fff}
 .plan .pr span{font-size:.85rem;color:var(--muted);margin-bottom:6px}
-.plan .old{font-size:.85rem;color:#7b8290;text-decoration:line-through;margin-bottom:14px;display:block}
+.plan .old{font-size:.82rem;color:#8b93a1;margin-bottom:14px;display:block}
 .plan ul{list-style:none;padding:0;margin:16px 0 24px;display:grid;gap:10px;flex:1}
 .plan li{display:flex;gap:10px;font-size:.9rem;color:#c8cdd6}
 .plan li::before{content:"✓";color:var(--acc);font-weight:900;flex:0 0 auto}
