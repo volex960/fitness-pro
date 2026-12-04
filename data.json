@@ -60,12 +60,12 @@
         }
       },
       {
-        "n": "9",
-        "suf": "h",
+        "n": "10",
+        "suf": "+",
         "l": {
-          "ar": "مواعيد العمل يوميًا",
-          "en": "Open every day",
-          "fr": "Ouvert chaque jour"
+          "ar": "سنين خبرة",
+          "en": "Years of training",
+          "fr": "Ans d'experience"
         }
       }
     ]
@@ -89,7 +89,7 @@
     },
     {
       "id": "strength",
-      "img": "https://images.pexels.com/photos/3888405/pexels-photo-3888405.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "img": "https://images.pexels.com/photos/4720783/pexels-photo-4720783.jpeg?auto=compress&cs=tinysrgb&w=900",
       "price": "500",
       "sessions": "16",
       "t": {
