@@ -321,3 +321,4 @@ section[id]{scroll-margin-top:104px}
 .feat .f.check b{display:flex;gap:10px;align-items:center;font-size:.95rem}
 .feat .f.check b::before{content:"✓";color:#ffd21e;font-weight:900;flex:0 0 auto}
 @media(max-width:620px){.demo-bar{font-size:.68rem !important;padding:5px 10px !important}}
+@media(max-width:980px){.srow .rm{display:flex;grid-column:1/-1;justify-content:flex-start;margin-top:4px}}
