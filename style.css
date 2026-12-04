@@ -316,3 +316,8 @@ header.site .demo-bar{background:linear-gradient(90deg,#ffd21e,#ffb800);color:#1
 .member-hero{padding:140px 0 30px}
 .mgrid{display:grid;grid-template-columns:1.3fr .7fr;gap:20px;align-items:start}
 @media(max-width:900px){.mgrid{grid-template-columns:1fr}}
+/* anchors + checks */
+section[id]{scroll-margin-top:104px}
+.feat .f.check b{display:flex;gap:10px;align-items:center;font-size:.95rem}
+.feat .f.check b::before{content:"✓";color:#ffd21e;font-weight:900;flex:0 0 auto}
+@media(max-width:620px){.demo-bar{font-size:.68rem !important;padding:5px 10px !important}}
