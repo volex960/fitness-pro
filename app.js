@@ -1,103 +1,430 @@
-/* Fitness Zone Gym DEMO. Static, data in localStorage of this browser only. */
-const LANGS={ar:"العربية",en:"English",fr:"Français"};
-const T={
- ar:{home:"الرئيسية",prices:"الأسعار",trainers:"المدربون",schedule:"الجدول",login:"دخول",signup:"اشتراك",member:"حسابي",admin:"الإدارة",logout:"خروج",
- demo:"نسخة تجريبية: كل البيانات والأسعار والأسماء عينة فقط.",tag:"جيم متكامل لصحتك ولياقتك",book:"واتساب",
- heroCta:"شوف الأسعار",services:"الخدمات",offers:"العروض",contact:"التواصل",addr:"العنوان",phone:"الهاتف",
- egp:"جنيه",mo:"شهر",choose:"اشترك في الباقة",day:"اليوم",time:"الوقت",cls:"الحصة",trainer:"المدرب",name:"الاسم",pass:"كلمة السر",user:"اسم المستخدم",
- doLogin:"دخول",doSignup:"إنشاء حساب",bad:"بيانات غير صحيحة",exists:"الرقم مسجل بالفعل",simNote:"محاكاة: لا يوجد دفع أو سيرفر. البيانات محفوظة في هذا المتصفح فقط.",
- myPlan:"باقتي",none:"لا يوجد",myBook:"حجوزاتي",bookCls:"احجز",cancel:"إلغاء",members:"الأعضاء",save:"حفظ",add:"إضافة",del:"حذف",reset:"استرجاع العينة",export:"تصدير",
- plansS:"الباقات",trS:"المدربون",scS:"الجدول",ofS:"العروض",saved:"تم الحفظ",welcome:"أهلاً",features:"المميزات",svc:["أجهزة كارديو وقوة","أوزان حرة","تدريب شخصي","كلاسات جماعية"],
- noAcc:"ليس لديك حساب؟",haveAcc:"لديك حساب؟",adminDemo:"دخول المدير التجريبي"},
- en:{home:"Home",prices:"Prices",trainers:"Trainers",schedule:"Schedule",login:"Log in",signup:"Join",member:"My account",admin:"Admin",logout:"Log out",
- demo:"DEMO: all data, prices and names are sample only.",tag:"A complete gym for your health and fitness",book:"WhatsApp",
- heroCta:"See prices",services:"Services",offers:"Offers",contact:"Contact",addr:"Address",phone:"Phone",
- egp:"EGP",mo:"month",choose:"Choose plan",day:"Day",time:"Time",cls:"Class",trainer:"Trainer",name:"Name",pass:"Password",user:"Username",
- doLogin:"Log in",doSignup:"Create account",bad:"Wrong details",exists:"Phone already registered",simNote:"Simulated: no payment, no server. Data is saved in this browser only.",
- myPlan:"My plan",none:"None",myBook:"My bookings",bookCls:"Book",cancel:"Cancel",members:"Members",save:"Save",add:"Add",del:"Delete",reset:"Restore sample",export:"Export",
- plansS:"Plans",trS:"Trainers",scS:"Schedule",ofS:"Offers",saved:"Saved",welcome:"Welcome",features:"Features",svc:["Cardio and strength machines","Free weights","Personal training","Group classes"],
- noAcc:"No account?",haveAcc:"Have an account?",adminDemo:"Demo admin login"},
- fr:{home:"Accueil",prices:"Tarifs",trainers:"Coachs",schedule:"Planning",login:"Connexion",signup:"S'inscrire",member:"Mon compte",admin:"Admin",logout:"Quitter",
- demo:"DEMO : toutes les données, prix et noms sont des exemples.",tag:"Une salle complète pour votre santé et votre forme",book:"WhatsApp",
- heroCta:"Voir les tarifs",services:"Services",offers:"Offres",contact:"Contact",addr:"Adresse",phone:"Téléphone",
- egp:"EGP",mo:"mois",choose:"Choisir",day:"Jour",time:"Heure",cls:"Cours",trainer:"Coach",name:"Nom",pass:"Mot de passe",user:"Utilisateur",
- doLogin:"Connexion",doSignup:"Créer un compte",bad:"Identifiants incorrects",exists:"Numéro déjà inscrit",simNote:"Simulation : pas de paiement ni de serveur. Données gardées dans ce navigateur.",
- myPlan:"Mon forfait",none:"Aucun",myBook:"Mes réservations",bookCls:"Réserver",cancel:"Annuler",members:"Membres",save:"Enregistrer",add:"Ajouter",del:"Supprimer",reset:"Restaurer",export:"Exporter",
- plansS:"Forfaits",trS:"Coachs",scS:"Planning",ofS:"Offres",saved:"Enregistré",welcome:"Bienvenue",features:"Avantages",svc:["Machines cardio et force","Poids libres","Coaching personnel","Cours collectifs"],
- noAcc:"Pas de compte ?",haveAcc:"Déjà un compte ?",adminDemo:"Connexion admin démo"}};
-const L3=(a,e,f)=>({ar:a,en:e,fr:f});
-const SAMPLE={gym:{name:"Fitness Zone Gym",phone:"01020200003",wa:"201020200003",addr:L3("كفر الزيات - الغربية (العنوان بالتفصيل يؤكده العميل)","Kafr El Zayat, Gharbia (exact address to be confirmed)","Kafr El Zayat, Gharbia (adresse exacte à confirmer)")},
- plans:[{n:L3("شهري","Monthly","Mensuel"),p:"300",d:L3("دخول كامل للجيم","Full gym access","Accès complet"),m:1},
- {n:L3("3 شهور","3 months","3 mois"),p:"800",d:L3("وفر 100 جنيه","Save 100 EGP","Économisez 100"),m:3},
- {n:L3("سنوي","Yearly","Annuel"),p:"2800",d:L3("أفضل قيمة + تدريب مجاني","Best value + free session","Meilleur prix + séance offerte"),m:12}],
- trainers:[{n:L3("كابتن (اسم تجريبي) 1","Coach Sample 1","Coach Exemple 1"),r:L3("كمال أجسام","Bodybuilding","Musculation")},
- {n:L3("كابتن (اسم تجريبي) 2","Coach Sample 2","Coach Exemple 2"),r:L3("لياقة وكارديو","Fitness and cardio","Fitness et cardio")},
- {n:L3("كابتن (اسم تجريبي) 3","Coach Sample 3","Coach Exemple 3"),r:L3("تغذية وتخسيس","Nutrition and weight loss","Nutrition et perte de poids")}],
- schedule:[{day:L3("السبت","Saturday","Samedi"),time:"18:00",c:L3("كارديو","Cardio","Cardio"),t:"1"},
- {day:L3("الأحد","Sunday","Dimanche"),time:"19:00",c:L3("قوة","Strength","Force"),t:"2"},
- {day:L3("الاثنين","Monday","Lundi"),time:"18:00",c:L3("لياقة","Fitness","Fitness"),t:"3"},
- {day:L3("الأربعاء","Wednesday","Mercredi"),time:"20:00",c:L3("زومبا","Zumba","Zumba"),t:"2"}],
- offers:[{n:L3("عرض تجريبي: أسبوع مجاني","Sample offer: free week","Offre démo : semaine offerte"),d:L3("للأعضاء الجدد (عينة)","For new members (sample)","Nouveaux membres (exemple)")}]};
-const S={get(k,d){try{return JSON.parse(localStorage.getItem("fz_"+k))??d}catch(e){return d}},set(k,v){localStorage.setItem("fz_"+k,JSON.stringify(v))}};
-let lang=localStorage.getItem("fz_lang")||"ar";if(!T[lang])lang="ar";
-const t=k=>T[lang][k];const DATA=()=>S.get("data",SAMPLE);const lv=o=>o&&typeof o==="object"?(o[lang]||o.ar||""):o;
-const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const $=id=>document.getElementById(id);
-const H=p=>btoa(unescape(encodeURIComponent("fz|"+p)));/* demo only, NOT secure */
-const members=()=>S.get("members",[]);const me=()=>S.get("me",null);
-const PAGES=[["index","home"],["prices","prices"],["trainers","trainers"],["schedule","schedule"]];
-function shell(page){
- document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
- const D=DATA(),m=me(),adm=S.get("admin",false);
- const links=PAGES.map(([f,k])=>`<a href="${f}.html" class="${f===page?'on':''}">${t(k)}</a>`).join("")+
-  (m?`<a href="member.html" class="${page==='member'?'on':''}">${t('member')}</a>`:`<a href="login.html" class="${page==='login'?'on':''}">${t('login')}</a><a href="signup.html" class="${page==='signup'?'on':''}">${t('signup')}</a>`)+
-  `<a href="admin.html" class="${page==='admin'?'on':''}">${t('admin')}</a>`+
-  `<select id="lg">${Object.entries(LANGS).map(([k,v])=>`<option value="${k}" ${k===lang?'selected':''}>${v}</option>`).join("")}</select>`;
- document.body.insertAdjacentHTML("afterbegin",`<div id="load"><div class="pu"><i class="floor"></i><i class="body"><i class="head"></i></i><i class="arm"></i></div><div class="bar"><b></b></div></div><div class="demo">${t('demo')}</div><nav><b>${esc(D.gym.name)}</b>${links}</nav>`);
- document.body.insertAdjacentHTML("beforeend",`<footer>${t('simNote')}<br>VIZORA Creative Media</footer><a class="wa" href="https://wa.me/${D.gym.wa}?text=${encodeURIComponent(D.gym.name)}">✆</a>`);
- $("lg").onchange=e=>{localStorage.setItem("fz_lang",e.target.value);location.reload()};
- setTimeout(()=>$("load").classList.add("h"),sessionStorage.getItem("fz_seen")?150:1700);sessionStorage.setItem("fz_seen","1");
-}
-const planCard=(p,btn)=>`<div class="card"><b>${esc(lv(p.n))}</b><div class="price">${esc(p.p)} ${t('egp')}</div><p class="note">${esc(lv(p.d))}</p>${btn||""}</div>`;
-const schedRows=(D,btn)=>D.schedule.map((s,i)=>`<tr><td>${esc(lv(s.day))}</td><td>${esc(s.time)}</td><td>${esc(lv(s.c))}</td><td>${esc(trName(D,s.t))}</td>${btn?`<td>${btn(i)}</td>`:""}</tr>`).join("");
-const trName=(D,i)=>{const x=D.trainers[(+i||1)-1];return x?lv(x.n):""};
-const pages={
- index(D){document.getElementById("app").innerHTML=`<header class="hero"><div class="cube"><span>FZ</span><span>FZ</span><span>FZ</span><span>FZ</span><span>FZ</span><span>FZ</span></div><h1>${esc(D.gym.name).replace("Zone","<em>Zone</em>")}</h1><p class="note">${t('tag')}</p><div><a class="btn" href="prices.html">${t('heroCta')}</a><a class="btn s" href="signup.html">${t('signup')}</a></div></header>
- <main><h2>${t('services')}</h2><div class="g">${t('svc').map(x=>`<div class="card">${esc(x)}</div>`).join("")}</div>
- <h2>${t('offers')}</h2><div class="g">${D.offers.map(o=>`<div class="card"><b>${esc(lv(o.n))}</b><p class="note">${esc(lv(o.d))}</p></div>`).join("")}</div>
- <h2>${t('contact')}</h2><p>${t('addr')}: ${esc(lv(D.gym.addr))}</p><p>${t('phone')}: <a href="tel:${esc(D.gym.phone)}">${esc(D.gym.phone)}</a></p></main>`},
- prices(D){app.innerHTML=`<main><h2>${t('prices')}</h2><div class="g">${D.plans.map((p,i)=>planCard(p,`<a class="btn x" href="${me()?'member.html?plan='+i:'signup.html'}">${t('choose')}</a>`)).join("")}</div></main>`},
- trainers(D){app.innerHTML=`<main><h2>${t('trainers')}</h2><div class="g">${D.trainers.map(x=>`<div class="card"><b>${esc(lv(x.n))}</b><p class="note">${esc(lv(x.r))}</p></div>`).join("")}</div></main>`},
- schedule(D){app.innerHTML=`<main><h2>${t('schedule')}</h2><div class="tabs"><table><tr><th>${t('day')}</th><th>${t('time')}</th><th>${t('cls')}</th><th>${t('trainer')}</th></tr>${schedRows(D)}</table></div></main>`},
- signup(D){app.innerHTML=`<main><form class="f" id="fm"><h2>${t('signup')}</h2><input id="n" placeholder="${t('name')}" required><input id="p" placeholder="${t('phone')}" required><input id="w" type="password" placeholder="${t('pass')}" required minlength="4"><button class="btn">${t('doSignup')}</button><p id="msg" class="err"></p><p class="note">${t('haveAcc')} <a href="login.html">${t('login')}</a></p></form></main>`;
-  $("fm").onsubmit=e=>{e.preventDefault();const ms=members();if(ms.find(x=>x.phone===$("p").value.trim()))return $("msg").textContent=t('exists');
-   ms.push({name:$("n").value.trim(),phone:$("p").value.trim(),pw:H($("w").value),plan:null,bookings:[],created:new Date().toISOString().slice(0,10)});S.set("members",ms);S.set("me",$("p").value.trim());location.href="member.html"}},
- login(D){app.innerHTML=`<main><form class="f" id="fm"><h2>${t('login')}</h2><input id="p" placeholder="${t('phone')}" required><input id="w" type="password" placeholder="${t('pass')}" required><button class="btn">${t('doLogin')}</button><p id="msg" class="err"></p><p class="note">${t('noAcc')} <a href="signup.html">${t('signup')}</a></p></form></main>`;
-  $("fm").onsubmit=e=>{e.preventDefault();const u=members().find(x=>x.phone===$("p").value.trim()&&x.pw===H($("w").value));if(!u)return $("msg").textContent=t('bad');S.set("me",u.phone);location.href="member.html"}},
- member(D){const ms=members(),u=ms.find(x=>x.phone===me());if(!u){location.href="login.html";return}
-  const q=new URLSearchParams(location.search).get("plan");if(q!==null&&D.plans[+q]){u.plan=+q;S.set("members",ms);history.replaceState(0,"","member.html")}
-  const pl=u.plan!=null&&D.plans[u.plan];
-  app.innerHTML=`<main><h2>${t('welcome')} ${esc(u.name)}</h2><div class="g"><div class="card"><b>${t('myPlan')}</b><p>${pl?esc(lv(pl.n))+" - "+esc(pl.p)+" "+t('egp'):t('none')}</p><a class="btn x" href="prices.html">${t('prices')}</a></div></div>
-  <h2>${t('myBook')}</h2><p>${u.bookings.length?u.bookings.map(i=>D.schedule[i]?esc(lv(D.schedule[i].day))+" "+esc(D.schedule[i].time)+" "+esc(lv(D.schedule[i].c)):"").join(" | "):t('none')}</p>
-  <h2>${t('schedule')}</h2><div class="tabs"><table>${schedRows(D,i=>u.bookings.includes(i)?`<button class="btn x s" data-i="${i}">${t('cancel')}</button>`:`<button class="btn x" data-i="${i}">${t('bookCls')}</button>`)}</table></div>
-  <button class="btn s" id="lo">${t('logout')}</button></main>`;
-  app.querySelectorAll("button[data-i]").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;u.bookings=u.bookings.includes(i)?u.bookings.filter(x=>x!==i):[...u.bookings,i];S.set("members",ms);pages.member(D)});
-  $("lo").onclick=()=>{S.set("me",null);location.href="index.html"}},
- admin(D){if(!S.get("admin",false)){app.innerHTML=`<main><form class="f" id="fm"><h2>${t('admin')}</h2><input id="u" placeholder="${t('user')}" required><input id="w" type="password" placeholder="${t('pass')}" required><button class="btn">${t('doLogin')}</button><p id="msg" class="err"></p><p class="note">${t('adminDemo')}: admin / admin123</p></form></main>`;
-   $("fm").onsubmit=e=>{e.preventDefault();const pw=localStorage.getItem("fz_adminpw")||H("admin123");if($("u").value==="admin"&&H($("w").value)===pw){S.set("admin",true);location.reload()}else $("msg").textContent=t('bad')};return}
-  const secs=[["plans","plansS",[["n","L"],["p"],["d","L"],["m"]]],["trainers","trS",[["n","L"],["r","L"]]],["schedule","scS",[["day","L"],["time"],["c","L"],["t"]]],["offers","ofS",[["n","L"],["d","L"]]]];
-  const cell=(sec,i,f,l)=>{const v=D[sec][i][f];return `<td><input data-s="${sec}" data-i="${i}" data-f="${f}" ${l?`data-l="${l}"`:""} value="${esc(l?(v||{})[l]||"":v)}"></td>`};
-  const ms=members();
-  app.innerHTML=`<main><p><button class="btn x s" id="lo">${t('logout')}</button> <button class="btn x" id="sv">${t('save')}</button> <button class="btn x s" id="rs">${t('reset')}</button> <button class="btn x s" id="ex">${t('export')}</button> <span id="ok" class="ok"></span></p>`+
-  secs.map(([sec,tt,fs])=>`<h2>${t(tt)}</h2><div class="tabs"><table>${D[sec].map((_,i)=>`<tr>${fs.map(([f,l])=>l?Object.keys(LANGS).map(g=>cell(sec,i,f,g)).join(""):cell(sec,i,f)).join("")}<td><button class="btn x s" data-del="${sec}:${i}">${t('del')}</button></td></tr>`).join("")}</table></div><button class="btn x" data-add="${sec}">${t('add')}</button>`).join("")+
-  `<h2>${t('members')} (${ms.length})</h2><table>${ms.map(u=>`<tr><td>${esc(u.name)}</td><td>${esc(u.phone)}</td><td>${u.plan!=null&&D.plans[u.plan]?esc(lv(D.plans[u.plan].n)):"-"}</td><td>${u.bookings.length}</td></tr>`).join("")}</table></main>`;
-  const collect=()=>{const d=JSON.parse(JSON.stringify(D));app.querySelectorAll("input[data-s]").forEach(el=>{const o=d[el.dataset.s][el.dataset.i];if(el.dataset.l){if(typeof o[el.dataset.f]!=="object")o[el.dataset.f]={};o[el.dataset.f][el.dataset.l]=el.value}else o[el.dataset.f]=el.value});return d};
-  const L0=()=>L3("","","");
-  $("sv").onclick=()=>{S.set("data",collect());$("ok").textContent=t('saved')};
-  app.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{const [s,i]=b.dataset.del.split(":");const d=collect();d[s].splice(+i,1);S.set("data",d);pages.admin(d)});
-  app.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{const s=b.dataset.add,d=collect();d[s].push(Object.fromEntries(secs.find(x=>x[0]===s)[2].map(([f,l])=>[f,l?L0():""])));S.set("data",d);pages.admin(d)});
-  $("rs").onclick=()=>{localStorage.removeItem("fz_data");location.reload()};
-  $("ex").onclick=()=>{const a=document.createElement("a");a.href="data:application/json;charset=utf-8,"+encodeURIComponent(JSON.stringify(collect(),null,2));a.download="gym-data.json";a.click()};
-  $("lo").onclick=()=>{S.set("admin",false);location.reload()}}
-};
-function boot(page){shell(page);pages[page](DATA())}
+/* Fitness Zone Gym — app.js */
+(function () {
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var LS = { lang: "fz_lang", user: "fz_user", users: "fz_users", token: "gh_token_volex960" };
+  var L = localStorage.getItem(LS.lang) || "ar";
+  var D = null;
+  var PAGE = document.body.getAttribute("data-page") || "index";
+
+  function T(k) {
+    var p = k.split("."), o = window.I18N[L];
+    for (var i = 0; i < p.length; i++) { if (o == null) break; o = o[p[i]]; }
+    return o == null ? k : o;
+  }
+  function pick(o) { if (o == null) return ""; if (typeof o === "object") return o[L] || o.ar || o.en || o.fr || ""; return String(o); }
+  function fmt(n) { return new Intl.NumberFormat("en-US").format(n); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function bindOnce(el, type, fn) {
+    if (!el || el.dataset["b_" + type]) return;
+    el.dataset["b_" + type] = "1";
+    el.addEventListener(type, fn);
+  }
+  function wa() { return "https://wa.me/" + (D ? D.gym.whatsapp : "") ; }
+
+  /* ---------- chrome ---------- */
+  function renderHeader() {
+    var h = $("#site-header");
+    if (!h) return;
+    var links = [
+      ["index.html", "nav.home", PAGE === "index"],
+      ["index.html#about", "nav.about", false],
+      ["index.html#programs", "nav.programs", false],
+      ["trainers.html", "nav.trainers", PAGE === "trainers"],
+      ["prices.html", "nav.pricing", PAGE === "prices"],
+      ["schedule.html", "nav.schedule", PAGE === "schedule"],
+      ["contact.html", "nav.contact", PAGE === "contact"]
+    ];
+    var nav = links.map(function (l) { return '<a href="' + l[0] + '"' + (l[2] ? ' class="on"' : "") + ">" + esc(T(l[1])) + "</a>"; }).join("");
+    var langs = ["ar", "en", "fr"].map(function (c) {
+      var nm = { ar: "العربية", en: "English", fr: "Français" }[c];
+      return '<option value="' + c + '"' + (c === L ? " selected" : "") + ">" + nm + "</option>";
+    }).join("");
+    h.innerHTML =
+      '<div class="demo-bar" data-i18n="demoBar">' + esc(T("demoBar")) + "</div>" +
+      '<div class="wrap">' +
+      '<a class="logo" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10" stroke="#ffd21e"/></svg><span>' + esc(pick(D.gym.name)) + ' <b>' + esc(pick(D.gym.suffix)) + '</b></span></a>' +
+      '<nav class="nav">' + nav + "</nav>" +
+      '<div class="head-r"><select class="lang" id="langSel" aria-label="' + esc(T("misc.lang")) + '">' + langs + "</select>" +
+      '<a class="btn btn-acc btn-sm hide-sm" href="signup.html">' + esc(T("nav.join")) + "</a>" +
+      '<button class="burger" id="burger" aria-label="menu"><span></span></button></div>' +
+      "</div>";
+    var oldDr = document.getElementById("drawer"); if (oldDr) oldDr.remove();
+    var dr = document.createElement("div");
+    dr.className = "drawer"; dr.id = "drawer";
+    dr.innerHTML = '<button class="x" id="drawerX" aria-label="close">✕</button>' +
+      links.map(function (l) { return '<a href="' + l[0] + '">' + esc(T(l[1])) + "</a>"; }).join("") +
+      '<a href="login.html">' + esc(T("nav.login")) + "</a>" +
+      '<a href="signup.html" class="btn btn-acc">' + esc(T("nav.join")) + "</a>";
+    document.body.appendChild(dr);
+    $("#langSel").addEventListener("change", function (e) { setLang(e.target.value); });
+    $("#burger").addEventListener("click", function () { dr.classList.add("open"); });
+    $("#drawerX").addEventListener("click", function () { dr.classList.remove("open"); });
+    $$("#drawer a").forEach(function (a) { a.addEventListener("click", function () { dr.classList.remove("open"); }); });
+  }
+
+  function renderFooter() {
+    var f = $("#site-footer");
+    if (!f) return;
+    var y = new Date().getFullYear();
+    f.innerHTML = '<div class="wrap"><div class="fgrid">' +
+      '<div><a class="logo" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="#ffd21e" stroke-width="2.2" stroke-linecap="round"><path d="M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10"/></svg><span>' + esc(pick(D.gym.name)) + " <b>" + esc(pick(D.gym.suffix)) + "</b></span></a>" +
+      '<p style="margin-top:14px;font-size:.88rem;color:#8f96a2">' + esc(pick(D.gym.city)) + " · " + esc(pick(D.gym.hours)) + "</p>" +
+      '<div class="socials"><a href="' + wa() + '" target="_blank" rel="noopener" aria-label="WhatsApp">WA</a><a href="#" aria-label="Instagram">IG</a><a href="#" aria-label="Facebook">FB</a></div></div>' +
+      '<div><h4>' + esc(T("footer.links")) + "</h4><div class=\"flinks\">" +
+      '<a href="index.html#about">' + esc(T("nav.about")) + "</a>" +
+      '<a href="index.html#programs">' + esc(T("nav.programs")) + "</a>" +
+      '<a href="prices.html">' + esc(T("nav.pricing")) + "</a>" +
+      '<a href="schedule.html">' + esc(T("nav.schedule")) + "</a>" +
+      '<a href="trainers.html">' + esc(T("nav.trainers")) + "</a></div></div>" +
+      '<div><h4>' + esc(T("footer.contact")) + "</h4><div class=\"flinks\">" +
+      '<a href="tel:' + esc(D.gym.phone.replace(/\s/g, "")) + '">' + esc(D.gym.phone) + "</a>" +
+      '<a href="mailto:' + esc(D.gym.email) + '">' + esc(D.gym.email) + "</a>" +
+      '<a href="contact.html">' + esc(pick(D.gym.address)) + "</a></div></div>" +
+      '<div><h4>' + esc(T("footer.hours")) + "</h4><div class=\"flinks\"><span>" + esc(pick(D.gym.hours)) + "</span>" +
+      '<a href="login.html">' + esc(T("nav.login")) + '</a><a href="admin.html">' + esc(T("nav.admin")) + "</a></div></div>" +
+      '</div><div class="fbot"><span>© ' + y + " " + esc(pick(D.gym.name)) + " — " + esc(T("footer.rights")) + "</span><span>" + esc(T("footer.demo")) + "</span><span>" + esc(T("footer.built")) + ' <a href="https://github.com/volex960" target="_blank" rel="noopener" style="color:#ffd21e">VIZORA</a></span></div></div>';
+  }
+
+  /* ---------- section renderers ---------- */
+  function statStrip() {
+    return D.gym.stats.map(function (s) {
+      return '<div><div class="n" data-count="' + esc(s.n) + '">0' + esc(s.suf) + '</div><div class="l">' + esc(pick(s.l)) + "</div></div>";
+    }).join("");
+  }
+  function programCard(p) {
+    return '<article class="prog" data-reveal><div class="im"><img src="' + p.img + '" alt="' + esc(pick(p.t)) + '" loading="lazy" width="800" height="600"><span class="price">' + fmt(p.price) + ' EGP</span></div>' +
+      '<div class="b"><h3>' + esc(pick(p.t)) + "</h3><p>" + esc(pick(p.d)) + "</p>" +
+      '<div class="meta"><span><b>' + fmt(p.sessions) + "</b> " + esc(T("programs.sessions")) + "</span><a href=\"contact.html\" style=\"color:#ffd21e;font-weight:800\">" + esc(T("programs.view")) + "</a></div></div></article>";
+  }
+  function planCard(p) {
+    var per = Math.round(p.price / ({ m: 1, q: 3, y: 12 }[p.id] || 1));
+    return '<div class="plan' + (p.popular ? " pop" : "") + '" data-reveal>' + (p.popular ? '<span class="badge">' + esc(T("pricing.popular")) + "</span>" : "") +
+      "<h3>" + esc(pick(p.t)) + '</h3><div class="per">' + esc(pick(p.per)) + "</div>" +
+      '<div class="pr"><b>' + fmt(p.price) + '</b><span>EGP · ' + esc(pick(p.period)) + "</span></div>" +
+      (p.id !== "m" ? '<span class="old">' + esc(T("pricing.month")) + " ≈ " + fmt(per) + " EGP</span>" : '<span class="old">&nbsp;</span>') +
+      "<ul>" + p.f.map(function (f) { return "<li>" + esc(pick(f)) + "</li>"; }).join("") + "</ul>" +
+      '<a class="btn ' + (p.popular ? "btn-acc" : "btn-ghost") + '" href="signup.html?plan=' + p.id + '">' + esc(T("pricing.choose")) + "</a></div>";
+  }
+  function trainerCard(t) {
+    return '<article class="tcard" data-reveal><img src="' + t.img + '" alt="' + esc(pick(t.name)) + '" loading="lazy" width="700" height="900">' +
+      '<div class="ov"><h3>' + esc(pick(t.name)) + '</h3><div class="role">' + esc(pick(t.role)) + '</div><div class="specs">' + esc(pick(t.specs)) + "</div></div></article>";
+  }
+  function testiCard(t) {
+    return '<div class="tst" data-reveal><div class="st">★★★★★</div><p>“' + esc(pick(t.text)) + '”</p>' +
+      '<div class="who"><div class="av">' + esc(pick(t.name).slice(0, 1)) + "</div><div><b>" + esc(pick(t.name)) + "</b><span>" + esc(pick(t.since)) + "</span></div></div></div>";
+  }
+  function scheduleRows(dayIndex) {
+    var d = D.schedule[dayIndex];
+    if (!d) return "";
+    return d.rows.map(function (r) {
+      return '<div class="srow"><div class="t">' + esc(r.t) + '</div><div class="c">' + esc(pick(r.c)) + '</div><div class="tr">' + esc(pick(r.tr)) + '</div><div class="rm">' + esc(pick(r.r)) + "</div></div>";
+    }).join("");
+  }
+  function bookBlock() {
+    var today = new Date().getDay();
+    var map = [6, 0, 1, 2, 3, 4, 5];
+    var start = map[today] != null ? map[today] : 0;
+    var tabs = D.schedule.map(function (d, i) {
+      return '<button data-b="' + i + '"' + (i === start ? ' class="on"' : "") + ">" + esc(pick(d.d)) + "</button>";
+    }).join("");
+    return '<div class="tabs" id="bkTabs">' + tabs + "</div>" + '<div class="sch" id="bkBody">' + bookRows(start) + "</div>";
+  }
+  function bookRows(i) {
+    var d = D.schedule[i]; if (!d) return "";
+    var logged = !!currentUser();
+    return d.rows.map(function (r) {
+      var link = logged ? ("member.html?book=" + encodeURIComponent(pick(r.c)) + "&t=" + encodeURIComponent(r.t)) : ("signup.html");
+      return '<div class="srow"><div class="t">' + esc(r.t) + '</div><div class="c">' + esc(pick(r.c)) + '</div><div class="tr">' + esc(pick(r.tr)) + "</div>" +
+        '<div class="rm"><a class="btn btn-acc btn-sm" style="padding:7px 14px;font-size:.8rem" href="' + link + '">' + esc(T("booking.book")) + "</a></div></div>";
+    }).join("");
+  }
+  function scheduleBlock(withTabs) {
+    var today = new Date().getDay();
+    var map = [6, 0, 1, 2, 3, 4, 5]; // JS Sun=0 -> our index (Sat first)
+    var start = map[today] != null ? map[today] : 0;
+    var tabs = D.schedule.map(function (d, i) {
+      return '<button data-i="' + i + '"' + (i === start ? ' class="on"' : "") + ">" + esc(pick(d.d)) + "</button>";
+    }).join("");
+    return (withTabs ? '<div class="tabs" id="schTabs">' + tabs + "</div>" : "") + '<div class="sch" id="schBody">' + scheduleRows(start) + "</div>";
+  }
+
+  /* ---------- pages ---------- */
+  function pageIndex() {
+    var hero = $("#heroStats"); if (hero) hero.innerHTML = statStrip();
+    var p = $("#progGrid"); if (p) p.innerHTML = D.programs.slice(0, 4).map(programCard).join("");
+    var pl = $("#planGrid"); if (pl) pl.innerHTML = D.plans.map(planCard).join("");
+    var tr = $("#trainerGrid"); if (tr) tr.innerHTML = D.trainers.map(trainerCard).join("");
+    var ts = $("#testiGrid"); if (ts) ts.innerHTML = D.testimonials.map(testiCard).join("");
+    var gl = $("#galGrid"); if (gl) gl.innerHTML = D.gallery.map(function (g, i) {
+      return '<a href="' + g.img + '" data-lb="' + i + '"><img src="' + g.img + '" alt="' + esc(pick(g.alt)) + '" loading="lazy" width="800" height="600"></a>';
+    }).join("");
+    var wh = $("#whyList"); if (wh) wh.innerHTML = D.why.map(function (w, i) {
+      return '<div class="witem" data-reveal><div class="num">0' + (i + 1) + "</div><div><b>" + esc(pick(w.t)) + "</b><p>" + esc(pick(w.d)) + "</p></div></div>";
+    }).join("");
+    var sb = $("#schMini"); if (sb) sb.innerHTML = scheduleBlock(true);
+    var bb = $("#bookBox"); if (bb) bb.innerHTML = bookBlock();
+    var co = $("#coachGrid"); if (co) co.innerHTML = D.programs.filter(function (p) { return p.id === "pt"; }).map(programCard).join("");
+    var ct = $("#contactMini"); if (ct) ct.innerHTML = contactInfo();
+    var mp = $("#mapBox"); if (mp) mp.innerHTML = mapEmbed();
+  }
+  function pagePrices() {
+    var pl = $("#planGrid"); if (pl) pl.innerHTML = D.plans.map(planCard).join("");
+    var fq = $("#faqBox"); if (fq) fq.innerHTML = D.faq.map(function (f) {
+      return "<details><summary>" + esc(pick(f.q)) + "</summary><p>" + esc(pick(f.a)) + "</p></details>";
+    }).join("");
+  }
+  function pageTrainers() {
+    var tr = $("#trainerGrid"); if (tr) tr.innerHTML = D.trainers.map(trainerCard).join("");
+  }
+  function pageSchedule() {
+    var sb = $("#schBox"); if (sb) sb.innerHTML = scheduleBlock(true);
+  }
+  function contactInfo() {
+    return '<div class="info">' +
+      '<div class="irow"><i>📍</i><div><b>' + esc(T("contact.addr")) + "</b><span>" + esc(pick(D.gym.address)) + "</span></div></div>" +
+      '<div class="irow"><i>🕒</i><div><b>' + esc(T("contact.hours")) + "</b><span>" + esc(pick(D.gym.hours)) + "</span></div></div>" +
+      '<div class="irow"><i>📞</i><div><b>' + esc(T("contact.phone")) + '</b><span><a href="tel:' + esc(D.gym.phone.replace(/\s/g, "")) + '">' + esc(D.gym.phone) + "</a></span></div></div>" +
+      '<div class="irow"><i>✉️</i><div><b>' + esc(T("contact.email")) + '</b><span><a href="mailto:' + esc(D.gym.email) + '">' + esc(D.gym.email) + "</a></span></div></div></div>";
+  }
+  function mapEmbed() {
+    var lat = D.gym.lat, lng = D.gym.lng;
+    var d = 0.012;
+    var bbox = [lng - d, lat - d, lng + d, lat + d].join(",");
+    return '<iframe title="' + esc(T("contact.map")) + '" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=' + bbox + "&layer=mapnik&marker=" + lat + "," + lng + '"></iframe>';
+  }
+  function pageContact() {
+    var ci = $("#contactInfo"); if (ci) ci.innerHTML = contactInfo();
+    var mb = $("#mapBox"); if (mb) mb.innerHTML = mapEmbed();
+    var f = $("#contactForm");
+    if (f) bindOnce(f, "submit", function (e) {
+      e.preventDefault();
+      var ok = $("#contactOk");
+      ok.className = "ok"; ok.textContent = T("contact.sent");
+      f.reset();
+      ok.scrollIntoView({ block: "center", behavior: "smooth" });
+    });
+  }
+
+  /* ---------- auth ---------- */
+  function users() { try { return JSON.parse(localStorage.getItem(LS.users) || "[]"); } catch (e) { return []; } }
+  function saveUsers(u) { localStorage.setItem(LS.users, JSON.stringify(u)); }
+  function currentUser() { try { return JSON.parse(localStorage.getItem(LS.user) || "null"); } catch (e) { return null; } }
+  function pageSignup() {
+    var f = $("#signupForm"); if (!f) return;
+    var sel = $("#planSel");
+    if (sel) sel.innerHTML = D.plans.map(function (p) { return '<option value="' + p.id + '">' + esc(pick(p.t)) + " — " + fmt(p.price) + " EGP</option>"; }).join("");
+    var qs = new URLSearchParams(location.search).get("plan");
+    if (qs && sel) sel.value = qs;
+    bindOnce(f, "submit", function (e) {
+      e.preventDefault();
+      var name = $("#suName").value.trim(), phone = $("#suPhone").value.trim(), pass = $("#suPass").value;
+      var box = $("#suMsg");
+      if (!name || !phone || !pass) { box.className = "err"; box.textContent = T("auth.bad"); return; }
+      var all = users();
+      if (all.some(function (u) { return u.phone === phone; })) { box.className = "err"; box.textContent = T("auth.exists"); return; }
+      var user = { name: name, phone: phone, pass: pass, plan: sel ? sel.value : "m", joined: new Date().toISOString(), bookings: [] };
+      all.push(user); saveUsers(all); localStorage.setItem(LS.user, JSON.stringify(user));
+      box.className = "ok"; box.textContent = T("auth.ok");
+      setTimeout(function () { location.href = "member.html"; }, 900);
+    });
+  }
+  function pageLogin() {
+    var f = $("#loginForm"); if (!f) return;
+    bindOnce(f, "submit", function (e) {
+      e.preventDefault();
+      var id = $("#lgId").value.trim(), pass = $("#lgPass").value, box = $("#lgMsg");
+      var u = users().filter(function (x) { return (x.phone === id || x.name === id) && x.pass === pass; })[0];
+      if (!u) { box.className = "err"; box.textContent = T("auth.bad"); return; }
+      localStorage.setItem(LS.user, JSON.stringify(u));
+      location.href = "member.html";
+    });
+  }
+  function pageMember() {
+    var u = currentUser();
+    if (!u) { location.replace("login.html"); return; }
+    var plan = D.plans.filter(function (p) { return p.id === u.plan; })[0] || D.plans[0];
+    $("#mName").textContent = T("member.hi") + " " + u.name.split(" ")[0];
+    $("#mPlan").textContent = pick(plan.t) + " · " + fmt(plan.price) + " EGP";
+    var mh = $("#mHours"); if (mh) mh.textContent = pick(D.gym.hours);
+    var next = nextClass();
+    $("#mNext").textContent = next;
+    var bk = u.bookings || [];
+    $("#mVisits").textContent = fmt(bk.length);
+    $("#mBookings").innerHTML = bk.length ? bk.slice().reverse().map(function (b) {
+      return "<tr><td>" + esc(b.d) + "</td><td>" + esc(b.c) + "</td><td>" + esc(b.t) + "</td></tr>";
+    }).join("") : '<tr><td colspan="3" style="color:#8f96a2">' + esc(T("member.none")) + "</td></tr>";
+    var days = ["S", "M", "T", "W", "T", "F", "S"];
+    $("#mBars").innerHTML = [3, 5, 2, 4, 6, 1, 0].map(function (v, i) {
+      return '<i data-d="' + days[i] + '" style="height:' + (14 + v * 14) + '%"></i>';
+    }).join("");
+    var qs2 = new URLSearchParams(location.search);
+    if (qs2.get("book")) { var bc = $("#bkClass"); if (bc) bc.value = qs2.get("book"); }
+    if (qs2.get("t")) { var bt = $("#bkTime"); if (bt) bt.value = qs2.get("t"); }
+    var bf = $("#bookForm");
+    if (bf) bindOnce(bf, "submit", function (e) {
+      e.preventDefault();
+      var cls = $("#bkClass").value, t = $("#bkTime").value;
+      u.bookings = (u.bookings || []); u.bookings.push({ d: new Date().toLocaleDateString(), c: cls, t: t });
+      var all = users().map(function (x) { return x.phone === u.phone ? u : x; }); saveUsers(all);
+      localStorage.setItem(LS.user, JSON.stringify(u));
+      var m = $("#bkMsg"); m.className = "ok"; m.textContent = T("member.booked");
+      setTimeout(function () { location.reload(); }, 700);
+    });
+    var out = $("#logout");
+    if (out) bindOnce(out, "click", function (e) { e.preventDefault(); localStorage.removeItem(LS.user); location.href = "index.html"; });
+    function nextClass() {
+      var now = new Date(), day = now.getDay();
+      var order = [6, 0, 1, 2, 3, 4, 5];
+      for (var k = 0; k < 7; k++) {
+        var idx = order[(order.indexOf(day) + k) % 7];
+        var dd = D.schedule[idx]; if (!dd) continue;
+        for (var i = 0; i < dd.rows.length; i++) {
+          var r = dd.rows[i], hh = parseInt(r.t.split(":")[0], 10);
+          if (k > 0 || hh > now.getHours()) return pick(dd.d) + " · " + r.t + " · " + pick(r.c);
+        }
+      }
+      return "—";
+    }
+  }
+
+  /* ---------- admin ---------- */
+  function pageAdmin() {
+    var ta = $("#jsonBox"); if (!ta) return;
+    var token = localStorage.getItem(LS.token) || "";
+    $("#tokenInput").value = token;
+    var sha = null;
+    var API = "https://api.github.com/repos/volex960/fitness-pro/contents/data.json";
+    function status(msg, cls) { var s = $("#admMsg"); s.className = cls || "note"; s.textContent = msg; }
+    function headers() { var h = { "Accept": "application/vnd.github+json" }; if (token) h["Authorization"] = "Bearer " + token; return h; }
+    function load() {
+      status("…");
+      fetch(API, { headers: headers(), cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+        .then(function (j) {
+          sha = j.sha;
+          var txt = decodeURIComponent(escape(atob(j.content.replace(/\n/g, ""))));
+          ta.value = txt;
+          status(T("admin.load") + " ✓");
+        }).catch(function (e) { status(T("admin.err") + ": " + e.message, "err"); });
+    }
+    function save() {
+      token = $("#tokenInput").value.trim();
+      if (!token) { status(T("admin.needToken"), "err"); return; }
+      localStorage.setItem(LS.token, token);
+      var body;
+      try { body = JSON.parse(ta.value); } catch (e) { status(T("admin.jsonErr") + e.message, "err"); return; }
+      status("…");
+      fetch(API, { headers: headers(), cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
+        var content = btoa(unescape(encodeURIComponent(JSON.stringify(body, null, 2))));
+        return fetch(API, {
+          method: "PUT", headers: Object.assign({ "Content-Type": "application/json" }, headers()),
+          body: JSON.stringify({ message: "Update site content via admin panel", content: content, sha: j.sha })
+        });
+      }).then(function (r) { if (!r.ok) return r.json().then(function (e) { throw new Error(e.message || r.status); }); return r.json(); })
+        .then(function () { status(T("admin.saved"), "ok"); })
+        .catch(function (e) { status(T("admin.err") + ": " + e.message, "err"); });
+    }
+    bindOnce($("#loadBtn"), "click", load);
+    bindOnce($("#saveBtn"), "click", save);
+    bindOnce($("#clearBtn"), "click", function () { localStorage.removeItem(LS.token); $("#tokenInput").value = ""; token = ""; status(T("admin.logout") + " ✓"); });
+    load();
+  }
+
+  /* ---------- effects ---------- */
+  var io = null;
+  function observeReveals() {
+    if (!("IntersectionObserver" in window)) { $$("[data-reveal]").forEach(function (e) { e.classList.add("in"); }); return; }
+    if (!io) io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.06 });
+    $$("[data-reveal]:not(.in)").forEach(function (e) { io.observe(e); });
+  }
+  function counters() {
+    $$("[data-count]").forEach(function (el) {
+      var target = parseInt(el.getAttribute("data-count"), 10) || 0;
+      var suf = el.textContent.replace(/^0/, "");
+      var t0 = null, dur = 1400;
+      function step(ts) {
+        if (!t0) t0 = ts;
+        var p = Math.min(1, (ts - t0) / dur);
+        var v = Math.round(target * (1 - Math.pow(1 - p, 3)));
+        el.textContent = fmt(v) + suf;
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }
+  function chrome() {
+    var head = $("header.site");
+    var top = $(".totop");
+    function onScroll() {
+      if (head) head.classList.toggle("scrolled", window.scrollY > 40);
+      if (top) top.classList.toggle("show", window.scrollY > 600);
+    }
+    window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+    ["#waFloat", "#waBand"].forEach(function (sel) { var a = $(sel); if (a && D) a.href = wa(); });
+    var sy = $("#sinceYear"); if (sy && D) sy.textContent = D.gym.since;
+    if (top) top.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+    var lb = document.createElement("div"); lb.className = "lb"; lb.id = "lb";
+    lb.innerHTML = '<img alt="">'; document.body.appendChild(lb);
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest("[data-lb]");
+      if (a) { e.preventDefault(); lb.querySelector("img").src = a.getAttribute("href"); lb.classList.add("open"); return; }
+      if (e.target.closest("#lb")) lb.classList.remove("open");
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") lb.classList.remove("open"); });
+    document.addEventListener("click", function (e) {
+      var btab = e.target.closest("#bkTabs button");
+      if (btab) {
+        $$("#bkTabs button").forEach(function (b) { b.classList.remove("on"); });
+        btab.classList.add("on");
+        $("#bkBody").innerHTML = bookRows(parseInt(btab.getAttribute("data-b"), 10));
+        return;
+      }
+      var tab = e.target.closest("#schTabs button");
+      if (tab) {
+        $$("#schTabs button").forEach(function (b) { b.classList.remove("on"); });
+        tab.classList.add("on");
+        $("#schBody").innerHTML = scheduleRows(parseInt(tab.getAttribute("data-i"), 10));
+      }
+    });
+  }
+
+  /* ---------- language ---------- */
+  function applyStatic() {
+    document.documentElement.lang = L;
+    document.documentElement.dir = window.I18N[L].dir;
+    $$("[data-i18n]").forEach(function (el) { el.textContent = T(el.getAttribute("data-i18n")); });
+    $$("[data-i18n-ph]").forEach(function (el) { el.setAttribute("placeholder", T(el.getAttribute("data-i18n-ph"))); });
+  }
+  function renderAll() {
+    renderHeader(); renderFooter();
+    if (PAGE === "index") pageIndex();
+    if (PAGE === "prices") pagePrices();
+    if (PAGE === "trainers") pageTrainers();
+    if (PAGE === "schedule") pageSchedule();
+    if (PAGE === "contact") pageContact();
+    if (PAGE === "signup") pageSignup();
+    if (PAGE === "login") pageLogin();
+    if (PAGE === "member") pageMember();
+    if (PAGE === "admin") pageAdmin();
+    observeReveals(); counters();
+  }
+  function setLang(l) {
+    L = l; localStorage.setItem(LS.lang, l);
+    applyStatic(); renderAll();
+  }
+  window.FZ = { setLang: setLang, get data() { return D; }, t: T, pick: pick };
+
+  /* ---------- boot ---------- */
+  function boot() {
+    fetch("data.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (json) {
+      D = json;
+      window.FZ_DATA = D;
+      applyStatic(); renderAll(); chrome();
+    }).catch(function (e) {
+      document.body.insertAdjacentHTML("afterbegin", '<div class="err" style="margin:20px">تعذر تحميل بيانات الموقع: ' + esc(e.message) + "</div>");
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
+})();
