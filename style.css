@@ -64,7 +64,7 @@ header.site .wrap{display:flex;align-items:center;gap:18px}
 /* hero */
 .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:120px 0 0;overflow:hidden}
 .hero-bg{position:absolute;inset:0;background:#000}
-.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:70% 30%;opacity:.55;animation:kb 24s ease-in-out infinite alternate}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:62% 18%;opacity:.62;animation:kb 24s ease-in-out infinite alternate}
 @keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.12)}}
 .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,7,10,.96) 0%,rgba(7,7,10,.72) 45%,rgba(7,7,10,.25) 100%),linear-gradient(0deg,var(--bg) 2%,transparent 45%)}
 html[dir="ltr"] .hero-bg::after{background:linear-gradient(270deg,rgba(7,7,10,.96) 0%,rgba(7,7,10,.72) 45%,rgba(7,7,10,.25) 100%),linear-gradient(0deg,var(--bg) 2%,transparent 45%)}
